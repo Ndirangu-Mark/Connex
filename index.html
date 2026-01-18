@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" dir="ltr">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convex</title>
+    <link rel="stylesheet" href="styles.css">
+
+      <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@1.4.0"></script>
+    <link href="https://fonts.cdnfonts.com/css/avenir" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Loading screen
+    <div id="loading-screen">
+        <div class="loader"></div>
+    </div> -->
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+
+        <!-- Aside -->
+        <aside>
+            <div class="logo">
+                <img src="images/logo.jpg" alt="">
+                <h4>Connex</h4>
+            </div>
+            <div class="sidebar-icon-container">
+                <span>
+                    <a class="active" href=""><svg class="big-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21"><g fill="none" stroke="#E6521F" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 10.5l9-9l9 9"/><path d="M3.5 8.5v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></g></svg></a>
+                    <span class="text-muted">Home</span>
+                </span>
+                <span>
+                    <a href=""><svg class="big-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21"><path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" d="M3.5 3.5v12a2 2 0 0 0 2 2H17m-10.5-6v3m4-6v6m4-9v9"/></svg></a>
+                    <span class="text-muted">Analytics</span>
+                </span>
+                <span>
+                    <a href=""><svg class="big-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21"><g fill="none" stroke="#000" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"><path d="M6.16 4.5h8.68a1 1 0 0 1 .92.606L18.5 11.5v4a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2v-4l2.74-6.394a1 1 0 0 1 .92-.606z"/><path d="M2.5 11.5h4a1 1 0 0 1 1 1v1a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h4"/></g></svg></a>
+                    <span class="text-muted">Inbox</span>
+                </span>
+                <span>
+                    <a href=""><svg class="big-icon"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="none" stroke="#000" d="M9 8.25A3.25 3.25 0 0 1 12.25 5H24v10.75A4.25 4.25 0 0 0 28.25 20H39v19.75A3.25 3.25 0 0 1 35.75 43h-23.5A3.25 3.25 0 0 1 9 39.75zm31 11.264v-.042a4.25 4.25 0 0 0-1.245-2.924L27.452 5.245A4.25 4.25 0 0 0 24.447 4H12.25A4.25 4.25 0 0 0 8 8.25v31.5A4.25 4.25 0 0 0 12.25 44h23.5A4.25 4.25 0 0 0 40 39.75zM25 5.047a3.25 3.25 0 0 1 1.745.905l11.303 11.303A3.25 3.25 0 0 1 38.953 19H28.25A3.25 3.25 0 0 1 25 15.75z"/></svg></a>
+                    <span class="text-muted">Documents</span>
+                </span>
+                <span>
+                    <a href=""><svg class="big-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4Zm0 4h16m-4-5v2M8 3v2"/></svg></a>
+                    <span class="text-muted">Calender</span>
+                </span>
+                <span>
+                    <a href=""><svg class="big-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="#000" stroke-linecap="round"><path d="M19.727 20.447c-.455-1.276-1.46-2.403-2.857-3.207C15.473 16.436 13.761 16 12 16c-1.761 0-3.473.436-4.87 1.24c-1.397.804-2.402 1.931-2.857 3.207"/><circle cx="12" cy="8" r="4"/></g></svg></a>
+                    <span class="text-muted">User</span>
+                </span>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main>
+
+            <!-- NavBar -->
+            <nav>
+                <div class="search-container">
+                    <svg class="big-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21"><g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="5"/><path d="M17.571 17.5L12 12"/></g></svg>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="icon-container">
+                    
+                    <div class="profile-status">
+                        <img class="profile-photo" src="images/Clive.png" alt="">
+                        <div class="online-status">
+                            <div class="green-dot"></div>
+                        </div>
+                    </div>
+                    <div class="icons">
+                        <a href=""><svg class="big-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="000" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 19v-9a6 6 0 0 1 6-6v0a6 6 0 0 1 6 6v9M6 19h12M6 19H4m14 0h2m-9 3h2"/><circle cx="12" cy="3" r="1"/></g></svg></a>
+                        <a href=""><svg class="big-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7.05 6.462a2 2 0 0 0 2.63-1.519l.32-1.72a9 9 0 0 1 3.998 0l.322 1.72a2 2 0 0 0 2.63 1.519l1.649-.58a9 9 0 0 1 2.001 3.46l-1.33 1.14a2 2 0 0 0 0 3.037l1.33 1.139a9 9 0 0 1-2.001 3.46l-1.65-.58a2 2 0 0 0-2.63 1.519L14 20.777a9 9 0 0 1-3.998 0l-.322-1.72a2 2 0 0 0-2.63-1.519l-1.649.58a9 9 0 0 1-2.001-3.46l1.33-1.14a2 2 0 0 0 0-3.036L3.4 9.342a9 9 0 0 1 2-3.46zM12 9a3 3 0 1 1 0 6a3 3 0 0 1 0-6" clip-rule="evenodd"/></svg></a>
+                        <a href=""><svg class="big-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="000" d="M5.615 20q-.69 0-1.152-.462Q4 19.075 4 18.385V5.615q0-.69.463-1.152Q4.925 4 5.615 4h5.904q.214 0 .357.143q.143.144.143.357t-.143.357Q11.733 5 11.519 5H5.615q-.23 0-.423.192Q5 5.385 5 5.615v12.77q0 .23.192.423q.193.192.423.192h5.904q.214 0 .357.143q.143.144.143.357t-.143.357q-.143.143-.357.143H5.615Zm12.445-7.5H9.692q-.213 0-.356-.143q-.144-.144-.144-.357t.144-.357q.143-.143.356-.143h8.368l-1.972-1.971q-.14-.14-.15-.339q-.01-.198.15-.363q.16-.165.354-.168q.195-.003.36.162l2.613 2.614q.243.242.243.565q0 .323-.243.565l-2.613 2.614q-.146.146-.347.153q-.201.006-.367-.159q-.16-.165-.156-.357q.003-.191.162-.35L18.06 12.5Z"/></svg></a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Section -->
+            <section>
+                <!-- Left Container -->
+                <div class="containerLeft">
+                    <!-- UpperContent -->
+                    <div class="upperContent">
+                        <div class="profile-card grid-container">
+                            <div class="header-actions">
+                                <h3>Profile</h3>
+                                <a href=""><svg class="medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 20.25h4.25a4 4 0 0 0 4-4v-2.5M12 20.25H7.75a4 4 0 0 1-4-4V12M12 20.25V15a3 3 0 0 0-3-3H3.75m0 0V7.75a4 4 0 0 1 4-4h2.5m3.5 0h5.5c.276 0 .526.112.707.293m.293 6.207v-5.5a1 1 0 0 0-.293-.707M13.75 10.25l5.5-5.5l.707-.707"/></svg></a>
+                            </div>
+                            <div class="wrapper-container">
+                                <div class="text-container">
+                                    <h4>Clive Dawkings</h4>
+                                    <h6>UI/ UX Designer</h6>
+                                </div>
+                                <div class="flex-container">
+                                    <div class="text-icon-container">
+                                        <svg class="medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="#E6521F" d="M212.24 164.24a6 6 0 0 1-8.48 0L128 88.49l-75.76 75.75a6 6 0 0 1-8.48-8.48l80-80a6 6 0 0 1 8.48 0l80 80a6 6 0 0 1 0 8.48Z"/></svg>
+                                        <span>5</span>
+                                    </div>
+                                    <div class="text-icon-container">
+                                        <svg class="medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="#E6521F" stroke-linejoin="round" stroke-width="1.5" d="M2.75 8.623v7.379a4 4 0 0 0 4 4h10.5a4 4 0 0 0 4-4v-5.69a4 4 0 0 0-4-4H12M2.75 8.624V6.998a3 3 0 0 1 3-3h2.9a2.5 2.5 0 0 1 1.768.732L12 6.313m-9.25 2.31h5.904a2.5 2.5 0 0 0 1.768-.732L12 6.313"/></svg>
+                                        <span>15</span>
+                                    </div>
+                                    <div class="text-icon-container">
+                                        <svg class="medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="#E6521F" d="M9.01 14H2v2h7.01v3L13 15l-3.99-4v3zm5.98-1v-3H22V8h-7.01V5L11 9l3.99 4z"/></svg>
+                                        <span>7</span>
+                                    </div>
+                                    <div class="text-icon-container">
+                                        <svg class="medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="#E6521F" d="M128 26a102 102 0 1 0 102 102A102.12 102.12 0 0 0 128 26Zm0 192a90 90 0 1 1 90-90a90.1 90.1 0 0 1-90 90Zm38-70a26 26 0 0 1-26 26h-6v10a6 6 0 0 1-12 0v-10h-18a6 6 0 0 1 0-12h36a14 14 0 0 0 0-28h-24a26 26 0 0 1 0-52h6V72a6 6 0 0 1 12 0v10h18a6 6 0 0 1 0 12h-36a14 14 0 0 0 0 28h24a26 26 0 0 1 26 26Z"/></svg>
+                                        <span>3K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="statistics-card grid-container">
+                            <div class="header-actions">
+                                <h3>Income</h3>
+                                <div class="text-icon-container" style="justify-content: end;">
+                                    <h6>week</h6>
+                                    <select name="" id=""></select>
+                                </div>
+                            </div>
+                            <h2>+10%</h2>
+                            <h6>This week's income is higher than the previous week.</h6>
+                            <!-- Line Graph -->
+                            <div class="chart-indicator">
+                                <canvas id="incomeChart"></canvas>
+                            </div>
+                            <h5></h5>
+                        </div>
+                    </div>
+
+                    <!-- Lower Content -->
+                    <div class="lowerContent">
+                        <div class="projectsBox grid-container bg-color-grey">
+                            
+                            <div class="wrapper-container">
+                                <div class="header-actions">
+                                    <h3>Recent projects</h3>
+                                    <a href=""><svg class="medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 20.25h4.25a4 4 0 0 0 4-4v-2.5M12 20.25H7.75a4 4 0 0 1-4-4V12M12 20.25V15a3 3 0 0 0-3-3H3.75m0 0V7.75a4 4 0 0 1 4-4h2.5m3.5 0h5.5c.276 0 .526.112.707.293m.293 6.207v-5.5a1 1 0 0 0-.293-.707M13.75 10.25l5.5-5.5l.707-.707"/></svg></a>
+                                </div>
+                                <div class="feature bg-color-light">
+                                    <div class="textContainer">
+                                        <div class="status-text-container">
+                                            <h6 class="not-started-status">Not Started</h6>
+                                            <h6 class="payment-status">Unpaid</h6>
+                                        </div>
+                                        <h5>Landing page design</h5>
+                                        <h6 class="text-muted">Visibly - $16/hr</h6>
+                                    </div>
+                                    <div class="icon-container">
+                                        <a href=""><svg class="small-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="#000" stroke-width="2" d="m7 2l10 10L7 22"/></svg></a>
+                                    </div>
+                                </div>
+                                <div class="feature bg-color-light">
+                                    <div class="textContainer">
+                                        <div class="status-text-container">
+                                            <h6 class="progress-status">In progress</h6>
+                                            <h6 class="payment-status">Unpaid</h6>
+                                        </div>
+                                        <h5>UX Research</h5>
+                                        <h6 class="text-muted">Pulse - $15/hr</h6>
+                                    </div>
+                                    <div class="icon-container">
+                                        <a href=""><svg class="small-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="#000" stroke-width="2" d="m7 2l10 10L7 22"/></svg></a>
+                                    </div>
+                                </div>
+                                <div class="feature bg-color-light">
+                                    <div class="textContainer">
+                                        <div class="status-text-container">
+                                            <h6 class="done-status">Done</h6>
+                                            <h6 class="payment-status">Unpaid</h6>
+                                        </div>
+                                        <h5>Cartography</h5>
+                                        <h6 class="text-muted">LGND - $30/hr</h6>
+                                    </div>
+                                    <div class="icon-container">
+                                        <a href=""><svg class="small-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-width="2" d="m7 2l10 10L7 22"/></svg></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="requestsBox grid-container">
+                            <div class="header-actions">
+                                <h3>Requests</h3>
+                                <a href=""><svg class="medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 20.25h4.25a4 4 0 0 0 4-4v-2.5M12 20.25H7.75a4 4 0 0 1-4-4V12M12 20.25V15a3 3 0 0 0-3-3H3.75m0 0V7.75a4 4 0 0 1 4-4h2.5m3.5 0h5.5c.276 0 .526.112.707.293m.293 6.207v-5.5a1 1 0 0 0-.293-.707M13.75 10.25l5.5-5.5l.707-.707"/></svg></a>
+                            </div>
+                            <div class="wrapper-container">
+                                <div class="feature">
+                                    <div class="text-image-container">
+                                        <img class="profile-photo" src="images/steve.jpg" alt="">
+                                        <div class="text-container">
+                                            <h5>Steve O'Connley</h5>
+                                            <h6 class="text-muted">Project Manager</h6>
+                                        </div>
+                                    </div>
+                                    <div class="icon-container">
+                                        <button class="button-pushable" role="button">
+                                            <span class="button-shadow"></span>
+                                            <span class="button-edge"></span>
+                                            <span class="button-front text">
+                                                <svg class="success-icon medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 14l3.5 3.5L19 6.5" color="currentColor"/></svg>
+                                            </span>
+                                        </button>
+                                        <button class="button-pushable" role="button">
+                                            <span class="button-shadow"></span>
+                                            <span class="button-edge"></span>
+                                            <span class="button-front text">
+                                                <svg class="danger-icon medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m6.4 18.308l-.708-.708l5.6-5.6l-5.6-5.6l.708-.708l5.6 5.6l5.6-5.6l.708.708l-5.6 5.6l5.6 5.6l-.708.708l-5.6-5.6l-5.6 5.6Z"/></svg>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="feature">
+                                    <div class="text-image-container">
+                                        <img class="profile-photo" src="images/kieran.avif" alt="">
+                                        <div class="text-container">
+                                            <h5>Kieran Winston</h5>
+                                            <h6 class="text-muted">Entrepreneur</h6>
+                                        </div>
+                                    </div>
+                                    <div class="icon-container">
+                                        <button class="button-pushable" role="button">
+                                            <span class="button-shadow"></span>
+                                            <span class="button-edge"></span>
+                                            <span class="button-front text">
+                                                <svg class="success-icon medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 14l3.5 3.5L19 6.5" color="currentColor"/></svg>
+                                            </span>
+                                        </button>
+                                        <button class="button-pushable" role="button">
+                                            <span class="button-shadow"></span>
+                                            <span class="button-edge"></span>
+                                            <span class="button-front text">
+                                                <svg class="danger-icon medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m6.4 18.308l-.708-.708l5.6-5.6l-5.6-5.6l.708-.708l5.6 5.6l5.6-5.6l.708.708l-5.6 5.6l5.6 5.6l-.708.708l-5.6-5.6l-5.6 5.6Z"/></svg>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="feature">
+                                    <div class="text-image-container">
+                                        <img class="profile-photo" src="images/liora.jpg" alt="">
+                                        <div class="text-container">
+                                            <h5>Liora Halsey</h5>
+                                            <h6 class="text-muted">Recruiter</h6>
+                                        </div>
+                                    </div>
+                                    <div class="icon-container">
+                                        <button class="button-pushable" role="button">
+                                            <span class="button-shadow"></span>
+                                            <span class="button-edge"></span>
+                                            <span class="button-front text">
+                                                <svg class="success-icon medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 14l3.5 3.5L19 6.5" color="currentColor"/></svg>
+                                            </span>
+                                        </button>
+                                        <button class="button-pushable" role="button">
+                                            <span class="button-shadow"></span>
+                                            <span class="button-edge"></span>
+                                            <span class="button-front text">
+                                                <svg class="danger-icon medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m6.4 18.308l-.708-.708l5.6-5.6l-5.6-5.6l.708-.708l5.6 5.6l5.6-5.6l.708.708l-5.6 5.6l5.6 5.6l-.708.708l-5.6-5.6l-5.6 5.6Z"/></svg>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="feature">
+                                    <div class="text-image-container">
+                                        <img class="profile-photo" src="images/alicia.jpg" alt="">
+                                        <div class="text-container">
+                                            <h5>Alicia Petersen</h5>
+                                            <h6 class="text-muted">Data Analyst</h6>
+                                        </div>
+                                    </div>
+                                    <div class="icon-container">
+                                        <button class="button-pushable" role="button">
+                                            <span class="button-shadow"></span>
+                                            <span class="button-edge"></span>
+                                            <span class="button-front text">
+                                                <svg class="success-icon medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 14l3.5 3.5L19 6.5" color="currentColor"/></svg>
+                                            </span>
+                                        </button>
+                                        <button class="button-pushable" role="button">
+                                            <span class="button-shadow"></span>
+                                            <span class="button-edge"></span>
+                                            <span class="button-front text">
+                                                <svg class="danger-icon medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m6.4 18.308l-.708-.708l5.6-5.6l-5.6-5.6l.708-.708l5.6 5.6l5.6-5.6l.708.708l-5.6 5.6l5.6 5.6l-.708.708l-5.6-5.6l-5.6 5.6Z"/></svg>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Container -->
+                <div class="containerRight">
+                    <!-- Current Box -->
+                    <div class="currentBox grid-container">
+                        <div class="header-actions">
+                            <h3>Current</h3>
+                        </div>
+                        <div class="wrapper-container">
+                            <!-- <div class="feature"> -->
+                                <div class="text-image-container">
+                                    <img class="profile-photo" src="images/flow.jpg" alt="">
+                                    <div class="text-container">
+                                        <h5>Landing page design</h5>
+                                        <h6 class="text-muted">Visibility - $16/hr</h6>
+                                    </div>
+                                </div>
+                            <!-- </div>  -->
+                            <progress class="progress" value="86" max="100">86%</progress>
+                            <div class="header-actions">
+                                <h6>ETA 5 Mar</h6>
+                                <h6 class="text-muted">86% done</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- To do-List Box -->    
+                        <div class="to-do-list-box wrapper-container">
+                            <div class="header-actions">
+                                <h3>To-do-list</h3>
+                                <a href=""><svg class="medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 20.25h4.25a4 4 0 0 0 4-4v-2.5M12 20.25H7.75a4 4 0 0 1-4-4V12M12 20.25V15a3 3 0 0 0-3-3H3.75m0 0V7.75a4 4 0 0 1 4-4h2.5m3.5 0h5.5c.276 0 .526.112.707.293m.293 6.207v-5.5a1 1 0 0 0-.293-.707M13.75 10.25l5.5-5.5l.707-.707"/></svg></a>
+                            </div>
+                            <div class="feature bg-color-light">
+                                <div class="text-image-container">
+                                    <img class="profile-photo" src="images/flow.jpg" alt="">
+                                    <div class="text-container">
+                                        <h5>Landing page design</h5>
+                                        <h6 class="text-muted">ETA - Aug 4</h6>
+                                    </div>
+                                </div>
+                                <div class="icon-container">
+                                    <a href=""><svg class="small-icon"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-width="2" d="m7 2l10 10L7 22"/></svg></a>
+                                </div>
+                            </div>
+                            <div class="feature bg-color-light">
+                                <div class="text-image-container">
+                                    <img class="profile-photo"src="images/feasibility.jpg" alt="">
+                                    <div class="text-container">
+                                        <h5>Conduct a feasibility study</h5>
+                                        <h6 class="text-muted">ETA - Sep 12</h6>
+                                    </div>
+                                </div>
+                                <div class="icon-container">
+                                    <a href=""><svg class="small-icon" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24"><path fill="none" stroke-width="2" d="m7 2l10 10L7 22"/></svg></a>
+                                </div>
+                            </div>
+                            <div class="feature bg-color-light">
+                                <div class="text-image-container">
+                                    <img class="profile-photo" src="images/wireframe.jpg" alt="">
+                                    <div class="text-container">
+                                        <h5>Revise a Wireframe</h5>
+                                        <h6 class="text-muted">ETA - Aug 15</h6>
+                                    </div>
+                                </div>
+                                <div class="icon-container">
+                                    <a href=""><svg class="small-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-width="2" d="m7 2l10 10L7 22"/></svg></a>
+                                </div>
+                            </div>
+                            <div class="feature bg-color-light">
+                                <div class="text-image-container">
+                                    <img class="profile-photo"src="images/model.jpg" alt="">
+                                    <div class="text-container">
+                                        <h5>3D Modelling</h5>
+                                        <h6 class="text-muted">ETA - Sep 23</h6>
+                                    </div>
+                                </div>
+                                <div class="icon-container">
+                                    <a href=""><svg class="small-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-width="2" d="m7 2l10 10L7 22"/></svg></a>
+                                </div>
+                            </div>
+                        </div>
+
+                    <!-- Portfolio Box -->
+                    <div class="portfolioBox grid-container">
+                        <div class="header-actions">
+                            <h3>Portfolio</h3>
+                            <a href=""><svg class="medium-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12h8m0 0h8m-8 0V4m0 8v8"/></svg></a>
+                        </div>
+                        <div class="image-container">
+                            <img src="images/app1.jpg" alt="">
+                            <img src="images/App2.webp" alt="">
+                            <img src="images/App3.webp" alt="">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
